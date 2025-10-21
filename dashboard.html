@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeeHive Analytics Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bee"></i>
+                </div>
+                <div class="logo-text">BeeHive<span>Analytics</span></div>
+            </div>
+            <div class="date-filter">
+                <button class="filter-btn active" data-period="day">Hari Ini</button>
+                <button class="filter-btn" data-period="week">Minggu</button>
+                <button class="filter-btn" data-period="month">Bulan</button>
+                <button class="filter-btn" data-period="year">Tahun</button>
+            </div>
+        </div>
+        
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value" id="colony-value">12,584</div>
+                    <div class="stat-label">Total Koloni</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> <span id="colony-change">12.5%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-honey-pot"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value" id="honey-value">42.6 kg</div>
+                    <div class="stat-label">Produksi Madu</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> <span id="honey-change">8.3%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value" id="health-value">86%</div>
+                    <div class="stat-label">Kesehatan Koloni</div>
+                    <div class="stat-change negative">
+                        <i class="fas fa-arrow-down"></i> <span id="health-change">2.1%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value" id="forage-value">94%</div>
+                    <div class="stat-label">Aktivitas Pencarian</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> <span id="forage-change">1.2%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="dashboard-grid">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Aktivitas Penerbangan Lebah</div>
+                </div>
+                <div class="chart-container" id="flightChart"></div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Aktivitas Terkini</div>
+                </div>
+                <div class="activity-list" id="activityList">
+                    <!-- Activities will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="dashboard-grid">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Kondisi Sarang</div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <div class="progress-label">Kapasitas Sarang</div>
+                            <div class="progress-value">75%</div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="--progress: 75%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <div class="progress-label">Ketersediaan Madu</div>
+                            <div class="progress-value">90%</div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="--progress: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <div class="progress-label">Kualitas RatU</div>
+                            <div class="progress-value">95%</div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="--progress: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <div class="progress-label">Kebersihan Sarang</div>
+                            <div class="progress-value">85%</div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="--progress: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Metrik Lingkungan</div>
+                </div>
+                <div class="honeycomb-grid">
+                    <div class="honeycomb-cell">
+                        <div class="honeycomb-value" id="temp-value">34.5°C</div>
+                        <div class="honeycomb-label">Suhu Sarang</div>
+                    </div>
+                    <div class="honeycomb-cell">
+                        <div class="honeycomb-value" id="humidity-value">65%</div>
+                        <div class="honeycomb-label">Kelembapan</div>
+                    </div>
+                    <div class="honeycomb-cell">
+                        <div class="honeycomb-value" id="co2-value">0.8%</div>
+                        <div class="honeycomb-label">Kadar CO₂</div>
+                    </div>
+                    <div class="honeycomb-cell">
+                        <div class="honeycomb-value" id="pollen-value">72%</div>
+                        <div class="honeycomb-label">Ketersediaan Pollen</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="dashboard-footer">
+            <p>BeeHive Analytics &copy; 2023 - Sistem Monitoring Koloni Lebah Modern</p>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
